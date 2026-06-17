@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Главная — Учёт оборудования{% endblock %}
+
+{% block content %}
+<h1>Учёт оборудования лаборатории</h1>
+<p>Информационная система для учёта приборов, работников и выдачи оборудования.
+   Поиск работает как на русском, так и на латинице.</p>
+
+<h2>Сводка</h2>
+<ul class="stats">
+    <li>Единиц оборудования: <strong>{{ equipment_count }}</strong></li>
+    <li>Работников: <strong>{{ employee_count }}</strong></li>
+    <li>Активных выдач (не возвращено): <strong>{{ active_loans }}</strong></li>
+    <li>В ремонте: <strong>{{ repair_count }}</strong></li>
+</ul>
+
+<p>
+    <a href="{% url 'item_list' %}" class="btn">Оборудование</a>
+    <a href="{% url 'item_create' %}" class="btn btn-secondary">Добавить оборудование</a>
+    <a href="{% url 'loan_create' %}" class="btn btn-secondary">Оформить выдачу</a>
+</p>
+{% endblock %}

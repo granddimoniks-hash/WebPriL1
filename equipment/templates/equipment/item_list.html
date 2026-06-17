@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Список оборудования{% endblock %}
+
+{% block content %}
+<h1>Оборудование</h1>
+
+<form method="get" class="search-form">
+    <input type="text" name="q" value="{{ query }}" placeholder="Поиск по названию или номеру">
+    <select name="status">
+        <option value="">Все статусы</option>
+        {% for value, label in status_choices %}
+            <option value="{{ value }}" {% if value == current_status %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+    </select>
+    <button type="submit" class="btn">Найти</button>
+    <a href="{% url 'item_list' %}" class="btn btn-secondary">Сбросить</a>
+</form>
+
+<a href="{% url 'item_create' %}" class="btn">Добавить</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Наименование</th>
+            <th>Инв. номер</th>
+            <th>Статус</th>
+            <th>Последняя поверка</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+        <tr>
+            <td><a href="{% url 'item_detail' item.slug %}">{{ item.name }}</a></td>
+            <td>{{ item.inventory_number }}</td>
+            <td>{{ item.get_status_display }}</td>
+            <td>{{ item.last_verification_date|default:"—" }}</td>
+            <td>
+                <a href="{% url 'item_update' item.slug %}" class="btn btn-secondary">Изменить</a>
+                <a href="{% url 'item_delete' item.slug %}" class="btn btn-danger">Удалить</a>
+            </td>
+        </tr>
+        {% empty %}
+        <tr><td colspan="5">Нет записей</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+{% include "equipment/_pagination.html" %}
+{% endblock %}

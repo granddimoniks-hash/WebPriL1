@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}{{ item.name }}{% endblock %}
+
+{% block content %}
+<h1>{{ item.name }}</h1>
+<p><strong>Инвентарный номер:</strong> {{ item.inventory_number }}</p>
+<p><strong>Статус:</strong> {{ item.get_status_display }}</p>
+<p><strong>Дата последней поверки:</strong> {{ item.last_verification_date|default:"не указана" }}</p>
+<p><strong>Slug (ЧПУ):</strong> {{ item.slug }}</p>
+
+<a href="{% url 'item_update' item.slug %}" class="btn">Редактировать</a>
+<a href="{% url 'item_delete' item.slug %}" class="btn btn-danger">Удалить</a>
+<a href="{% url 'item_list' %}" class="btn btn-secondary">Назад к списку</a>
+
+<h2>История выдач</h2>
+{% if loans %}
+<table>
+    <thead>
+        <tr>
+            <th>Работник</th>
+            <th>Выдано</th>
+            <th>Ожидаемый возврат</th>
+            <th>Возвращено</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for loan in loans %}
+        <tr>
+            <td>{{ loan.employee.full_name }}</td>
+            <td>{{ loan.issued_date }}</td>
+            <td>{{ loan.expected_return_date }}</td>
+            <td>{% if loan.is_returned %}{{ loan.returned_date }}{% else %}не возвращено{% endif %}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% else %}
+<p class="muted">Это оборудование ещё не выдавалось.</p>
+{% endif %}
+{% endblock %}
